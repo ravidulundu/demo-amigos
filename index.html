@@ -1,610 +1,336 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amigos do Hambúrguer — Engenho Velho de Brotas, Salvador</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg:        #0D0A07;
-      --surface:   #1A1410;
-      --amber:     #F5A623;
-      --red:       #E8351A;
-      --cream:     #F5F0E8;
-      --muted:     #7A7068;
-      --border:    #2A2018;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--cream);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 2rem;
-      background: linear-gradient(to bottom, rgba(13,10,7,0.95), transparent);
-    }
-
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 0.08em;
-      color: var(--amber);
-    }
-
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #25D366;
-      color: #fff;
-      text-decoration: none;
-      padding: 0.55rem 1.2rem;
-      border-radius: 100px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(37,211,102,0.3);
-    }
-    .nav-cta svg { flex-shrink: 0; }
-
-    /* HERO */
-    .hero {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 2rem;
-      padding-bottom: 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to top, rgba(13,10,7,1) 0%, rgba(13,10,7,0.75) 50%, rgba(13,10,7,0.55) 100%),
-        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80') center/cover no-repeat;
-    }
-
-    .hero-content { position: relative; max-width: 900px; }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1px;
-      background: var(--amber);
-    }
-
-    .hero-quote {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.5rem, 9vw, 8rem);
-      line-height: 0.92;
-      letter-spacing: 0.01em;
-      color: var(--cream);
-      margin-bottom: 2rem;
-    }
-
-    .hero-quote em {
-      font-style: normal;
-      color: var(--amber);
-    }
-
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .hero-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-    }
-
-    .rating-badge {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-    }
-
-    .rating-stars {
-      color: var(--amber);
-      font-size: 0.85rem;
-      text-shadow: 0 0 8px rgba(245,166,35,0.6);
-    }
-
-    .rating-num {
-      font-weight: 500;
-      font-size: 0.9rem;
-      color: var(--cream);
-    }
-
-    .rating-count {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .hero-status {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      color: #4ade80;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .hero-cta {
-      margin-top: 2.5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      background: var(--amber);
-      color: var(--bg);
-      text-decoration: none;
-      padding: 1rem 2rem;
-      border-radius: 6px;
-      font-weight: 500;
-      font-size: 1rem;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(245,166,35,0.25);
-    }
-
-    /* INFO STRIP */
-    .info-strip {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .info-item {
-      padding: 2rem;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .info-item:last-child { border-right: none; }
-
-    .info-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .info-value {
-      font-size: 1rem;
-      font-weight: 400;
-      color: var(--cream);
-      line-height: 1.4;
-    }
-
-    .info-value a {
-      color: var(--cream);
-      text-decoration: none;
-    }
-
-    .info-value a:hover { color: var(--amber); }
-
-    .info-highlight { color: var(--amber); }
-
-    /* REVIEWS */
-    .reviews {
-      padding: 5rem 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-
-    .review-card {
-      background: var(--bg);
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .review-stars { color: var(--amber); font-size: 0.8rem; }
-
-    .review-text {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: #C8C0B4;
-      font-style: italic;
-    }
-
-    .review-author {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: auto;
-    }
-
-    /* MAP / LOCATION */
-    .location {
-      padding: 5rem 2rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .location-info {
-      padding-right: 4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-
-    .location-heading {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      line-height: 0.95;
-      color: var(--cream);
-    }
-
-    .location-detail {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .location-detail .info-label { margin-bottom: 0.1rem; }
-
-    .map-container {
-      border: 1px solid var(--border);
-      overflow: hidden;
-      border-radius: 4px;
-      min-height: 320px;
-    }
-
-    .map-container iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 320px;
-      display: block;
-      filter: grayscale(80%) invert(90%) hue-rotate(180deg);
-    }
-
-    /* FINAL CTA */
-    .final-cta {
-      padding: 6rem 2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .final-cta-bg {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 50% 80% at 50% 50%, rgba(245,166,35,0.07) 0%, transparent 70%);
-    }
-
-    .final-cta-content { position: relative; }
-
-    .final-cta-heading {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      line-height: 0.95;
-      margin-bottom: 1.5rem;
-    }
-
-    .final-cta-sub {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .final-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      background: #25D366;
-      color: #fff;
-      text-decoration: none;
-      padding: 1.1rem 2.5rem;
-      border-radius: 6px;
-      font-weight: 500;
-      font-size: 1.05rem;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .final-cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 40px rgba(37,211,102,0.3);
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--amber); }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      nav { padding: 1rem; }
-      .hero { padding: 1.25rem; padding-bottom: 4rem; }
-      .info-strip { grid-template-columns: 1fr; }
-      .info-item { border-right: none; border-bottom: 1px solid var(--border); }
-      .info-item:last-child { border-bottom: none; }
-      .reviews-grid { grid-template-columns: 1fr; }
-      .location { grid-template-columns: 1fr; }
-      .location-info { padding-right: 0; padding-bottom: 2rem; }
-      footer { flex-direction: column; gap: 0.75rem; text-align: center; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .status-dot { animation: none; }
-      * { transition: none !important; }
-    }
-  </style>
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amigos do Hambúrguer | O Melhor de Salvador</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002109",
+                        "surface": "#16130f",
+                        "on-primary-fixed-variant": "#633f00",
+                        "secondary-fixed-dim": "#4ae176",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003915",
+                        "surface-dim": "#16130f",
+                        "on-error": "#690005",
+                        "inverse-surface": "#eae1da",
+                        "outline": "#9f8e7a",
+                        "tertiary-container": "#3ac2ff",
+                        "surface-container-high": "#2d2925",
+                        "on-tertiary-container": "#004d6a",
+                        "primary": "#ffc880",
+                        "on-primary": "#452b00",
+                        "background": "#16130f",
+                        "secondary-fixed": "#6bff8f",
+                        "tertiary": "#9bd9ff",
+                        "primary-fixed-dim": "#ffb955",
+                        "on-primary-container": "#644000",
+                        "on-secondary-container": "#004119",
+                        "secondary": "#4ae176",
+                        "surface-bright": "#3d3834",
+                        "on-primary-fixed": "#291800",
+                        "on-tertiary": "#00344a",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-background": "#eae1da",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "secondary-container": "#00b954",
+                        "surface-variant": "#383430",
+                        "surface-container": "#231f1b",
+                        "inverse-primary": "#835500",
+                        "surface-container-highest": "#383430",
+                        "on-surface": "#eae1da",
+                        "tertiary-fixed-dim": "#7cd0ff",
+                        "on-surface-variant": "#d7c3ae",
+                        "primary-fixed": "#ffddb4",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-tint": "#ffb955",
+                        "surface-container-low": "#1f1b17",
+                        "outline-variant": "#524534",
+                        "surface-container-lowest": "#110e0a",
+                        "on-secondary-fixed-variant": "#005321",
+                        "primary-container": "#f5a623",
+                        "inverse-on-surface": "#34302b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "40px",
+                        "base": "8px",
+                        "container-padding-mobile": "20px",
+                        "stack-md": "12px",
+                        "stack-lg": "24px",
+                        "stack-sm": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Anton"],
+                        "headline-lg-mobile": ["Anton"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "headline-xl": ["Anton"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Anton"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(13, 10, 7, 0.6) 0%, rgba(13, 10, 7, 0.95) 100%);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
 </head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <span class="nav-logo">Amigos do Hambúrguer</span>
-  <a href="https://wa.me/5571991651145?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." class="nav-cta" target="_blank" rel="noopener">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.845L.057 23.676a.5.5 0 0 0 .638.605l5.945-1.918A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.77-.53-5.33-1.45l-.38-.22-3.53 1.14 1.09-3.63-.24-.37A9.973 9.973 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-    Pedir agora
-  </a>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">Engenho Velho de Brotas · Salvador, BA</p>
-    <h1 class="hero-quote">
-      Hambúrgueres que nada<br>
-      devem às lanchonetes<br>
-      <em>mais caras da cidade.</em>
-    </h1>
-    <div class="hero-meta">
-      <span class="hero-name">AMIGOS DO HAMBÚRGUER</span>
-      <div class="rating-badge">
-        <span class="rating-stars">★★★★★</span>
-        <span class="rating-num">4,7</span>
-        <span class="rating-count">· 46 avaliações</span>
-      </div>
-      <div class="hero-status">
-        <span class="status-dot"></span>
-        Aberto até 02:04
-      </div>
-    </div>
-    <a href="https://wa.me/5571991651145?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." class="hero-cta" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.845L.057 23.676a.5.5 0 0 0 .638.605l5.945-1.918A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.77-.53-5.33-1.45l-.38-.22-3.53 1.14 1.09-3.63-.24-.37A9.973 9.973 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-      Fazer pedido via WhatsApp
-    </a>
-  </div>
-</section>
-
-<!-- INFO STRIP -->
-<div class="info-strip">
-  <div class="info-item">
-    <span class="info-label">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;vertical-align:middle"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Endereço
-    </span>
-    <span class="info-value">
-      Rua Padre Luiz Figueira, 141<br>
-      Engenho Velho de Brotas, Salvador — BA
-    </span>
-  </div>
-  <div class="info-item">
-    <span class="info-label">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;vertical-align:middle"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Horário de funcionamento
-    </span>
-    <span class="info-value">
-      <span class="info-highlight">Aberto agora</span><br>
-      Fecha às 02:04
-    </span>
-  </div>
-  <div class="info-item">
-    <span class="info-label">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;vertical-align:middle"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 17z"/></svg>
-      Telefone
-    </span>
-    <span class="info-value">
-      <a href="tel:+5571991651145">(71) 99165-1145</a><br>
-      <a href="https://wa.me/5571991651145" target="_blank" rel="noopener" style="color:var(--amber);">Chamar no WhatsApp →</a>
-    </span>
-  </div>
-</div>
-
-<!-- FOOD GALLERY -->
-<section style="padding: 0 2rem 5rem; max-width: 1100px; margin: 0 auto;">
-  <p class="section-label">Nossos lanches</p>
-  <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border);">
-    <div style="overflow:hidden; aspect-ratio:16/9;">
-      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80" alt="Hambúrguer artesanal" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-    </div>
-    <div style="display:flex;flex-direction:column;gap:1px;">
-      <div style="overflow:hidden;flex:1;">
-        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&q=80" alt="Hambúrguer duplo" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-      </div>
-      <div style="overflow:hidden;flex:1;">
-        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&q=80" alt="Lanche especial" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:1px;">
-      <div style="overflow:hidden;flex:1;">
-        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80" alt="Suco natural" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-      </div>
-      <div style="overflow:hidden;flex:1; background:var(--surface); display:flex; align-items:center; justify-content:center; padding:1.5rem; text-align:center;">
-        <div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--amber);line-height:1;">4,7</div>
-          <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">★★★★★<br>46 avaliações</div>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-lg h-20 flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop">
+<div class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
+            Amigos do Hambúrguer
         </div>
-      </div>
-    </div>
-  </div>
+<a class="bg-secondary-container hover:opacity-90 active:scale-95 transition-all text-on-secondary-container px-6 py-2.5 rounded-full font-label-md flex items-center gap-2" href="https://wa.me/5571991651145">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+            WhatsApp
+        </a>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&q=80" alt="Hambúrguer artesanal"/>
+<div class="absolute inset-0 hero-overlay"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop py-stack-lg">
+<div class="flex flex-col gap-stack-md max-w-3xl">
+<div class="flex flex-wrap gap-3 mb-4">
+<div class="bg-surface-container-high/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-on-surface">4,7 ★ · 46 avaliações</span>
+</div>
+<div class="bg-secondary/20 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 border border-secondary/30">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-secondary">Aberto até 02:04</span>
+</div>
+</div>
+<h1 class="font-headline-xl text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+                    Hambúrgueres que nada devem às lanchonetes mais caras da cidade.
+                </h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mt-4">
+                    Sabor autêntico, ingredientes selecionados e o verdadeiro smash de Salvador entregue na sua porta.
+                </p>
+<div class="mt-stack-lg flex flex-wrap gap-gutter">
+<a class="bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container px-10 py-5 rounded-lg font-label-md text-lg flex items-center gap-3 transition-transform active:scale-[0.98] shadow-xl" href="https://wa.me/5571991651145">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Pedir pelo WhatsApp
+                    </a>
+</div>
+</div>
+</div>
+</header>
+<!-- Info Strip -->
+<section class="bg-surface-container-lowest border-y border-outline-variant/20 py-10">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-high/40 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+<div>
+<p class="text-on-surface-variant font-label-md">Endereço</p>
+<p class="font-body-md font-bold">Rua Padre Luiz Figueira, 141</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-high/40 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+<div>
+<p class="text-on-surface-variant font-label-md">Horário</p>
+<p class="font-body-md font-bold">Aberto · Fecha 02:04</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-high/40 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">phone_iphone</span>
+<div>
+<p class="text-on-surface-variant font-label-md">Contato</p>
+<p class="font-body-md font-bold">(71) 99165-1145</p>
+</div>
+</div>
+</div>
+</div>
 </section>
-
-<!-- REVIEWS -->
-<section class="reviews">
-  <p class="section-label">O que os clientes falam</p>
-  <div class="reviews-grid">
-    <div class="review-card">
-      <span class="review-stars">★★★★★</span>
-      <p class="review-text">"Hambúrgueres que nada devem às lanchonetes mais caras e badaladas da cidade."</p>
-      <span class="review-author">Josue Oliveira · Google</span>
-    </div>
-    <div class="review-card">
-      <span class="review-stars">★★★★★</span>
-      <p class="review-text">"Melhor lanche e melhor lanchonete do bairro. Os funcionários são super gente boa, nota 10 no atendimento."</p>
-      <span class="review-author">Bruno Pita · Google</span>
-    </div>
-    <div class="review-card">
-      <span class="review-stars">★★★★★</span>
-      <p class="review-text">"Lugar de lanche bom e barato. Tem um suco de frutas que me faz voltar seguidas vezes ao lugar."</p>
-      <span class="review-author">Cliente · Google</span>
-    </div>
-  </div>
+<!-- Gallery Grid -->
+<section class="py-20 max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<h2 class="font-headline-lg text-primary mb-10">Nossas Especialidades</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="group relative overflow-hidden rounded-2xl aspect-square border border-outline-variant/30 transition-all hover:scale-[1.02]">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" alt="Classic Bacon"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end">
+<p class="font-headline-lg text-white">Classic Bacon</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-2xl aspect-square border border-outline-variant/30 transition-all hover:scale-[1.02]">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&q=80" alt="Double Cheese"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end">
+<p class="font-headline-lg text-white">Double Cheese</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-2xl aspect-square border border-outline-variant/30 transition-all hover:scale-[1.02]">
+<img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Smash Especial"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end">
+<p class="font-headline-lg text-white">Smash Especial</p>
+</div>
+</div>
+</div>
 </section>
-
-<!-- LOCATION -->
-<section class="location">
-  <div class="location-info">
-    <h2 class="location-heading">Onde<br>nos encontrar</h2>
-    <div class="location-detail">
-      <span class="info-label">Endereço</span>
-      <span class="info-value">Rua Padre Luiz Figueira, 141<br>Engenho Velho de Brotas<br>Salvador — BA, 40213-320</span>
-    </div>
-    <div class="location-detail">
-      <span class="info-label">Telefone</span>
-      <span class="info-value"><a href="tel:+5571991651145">(71) 99165-1145</a></span>
-    </div>
-    <a href="https://wa.me/5571991651145?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." class="hero-cta" style="align-self: flex-start; margin-top: 0.5rem;" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.845L.057 23.676a.5.5 0 0 0 .638.605l5.945-1.918A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.77-.53-5.33-1.45l-.38-.22-3.53 1.14 1.09-3.63-.24-.37A9.973 9.973 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-      Pedir agora
-    </a>
-  </div>
-  <div class="map-container">
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.9!2d-38.4999694!3d-12.9902677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x71604bbee54c8e7%3A0xdbc41db6fec88163!2sAmigos%20do%20hambúrguer!5e0!3m2!1spt-BR!2sbr!4v1"
-      style="border:0;"
-      allowfullscreen=""
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      title="Localização Amigos do Hambúrguer">
-    </iframe>
-  </div>
+<!-- Customer Reviews -->
+<section class="bg-surface-container-low py-20">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-on-surface">Quem provou, amou</h2>
+<div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-lg">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg italic text-on-surface mb-6 leading-relaxed">"Hambúrgueres que nada devem às lanchonetes mais caras e badaladas da cidade."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">JO</div>
+<span class="font-label-md">Josue Oliveira · Google</span>
+</div>
+</div>
+<div class="bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-lg">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg italic text-on-surface mb-6 leading-relaxed">"Melhor lanche e melhor lanchonete do bairro. Os funcionários são super gente boa, nota 10 no atendimento."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">BP</div>
+<span class="font-label-md">Bruno Pita · Google</span>
+</div>
+</div>
+<div class="bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-lg">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg italic text-on-surface mb-6 leading-relaxed">"Lugar de lanche bom e barato. Tem um suco de frutas que me faz voltar seguidas vezes ao lugar."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold">AC</div>
+<span class="font-label-md">Amanda Carneiro · Google</span>
+</div>
+</div>
+</div>
+</div>
 </section>
-
-<!-- FINAL CTA -->
-<section class="final-cta">
-  <div class="final-cta-bg"></div>
-  <div class="final-cta-content">
-    <h2 class="final-cta-heading">Com fome?<br>A gente resolve.</h2>
-    <p class="final-cta-sub">Abrimos até às 02:04 — para quando a fome aparece de verdade.</p>
-    <a href="https://wa.me/5571991651145?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." class="final-cta-btn" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.845L.057 23.676a.5.5 0 0 0 .638.605l5.945-1.918A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.77-.53-5.33-1.45l-.38-.22-3.53 1.14 1.09-3.63-.24-.37A9.973 9.973 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-      Chamar no WhatsApp
-    </a>
-  </div>
+<!-- Location Section -->
+<section class="py-20 bg-surface">
+<div class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
+<div class="space-y-6">
+<h2 class="font-headline-lg text-primary">Onde estamos</h2>
+<div class="space-y-2">
+<p class="font-body-lg font-bold">Amigos do Hambúrguer</p>
+<p class="text-on-surface-variant font-body-md">Rua Padre Luiz Figueira, 141 - Engenho Velho de Brotas, Salvador - BA, 40213-320</p>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span>Aberto · Fecha às 02:04</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">phone</span>
+<a href="tel:+5571991651145" class="hover:text-primary transition-colors">(71) 99165-1145</a>
+</div>
+</div>
+<a class="inline-flex bg-secondary-container hover:opacity-90 transition-all text-on-secondary-container px-8 py-4 rounded-lg font-label-md items-center gap-3 active:scale-95" href="https://wa.me/5571991651145">
+<span class="material-symbols-outlined">chat</span>
+                        Pedir pelo WhatsApp
+                    </a>
+</div>
+<div class="h-96 rounded-2xl overflow-hidden border border-outline-variant/30">
+<iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.9!2d-38.4999694!3d-12.9902677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x71604bbee54c8e7%3A0xdbc41db6fec88163!2sAmigos%20do%20hamb%C3%BArguer!5e0!3m2!1spt-BR!2sbr!4v1"
+  width="100%" height="100%" style="border:0;filter:grayscale(80%) invert(90%) hue-rotate(180deg);"
+  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+  title="Localização Amigos do Hambúrguer">
+</iframe>
+</div>
+</div>
+</div>
 </section>
-
-<!-- FOOTER -->
-<footer>
-  <span>© 2026 Amigos do Hambúrguer — Engenho Velho de Brotas, Salvador</span>
-  <span>Site por <a href="https://dulunduztec.com.br" target="_blank" rel="noopener">dulunduztec.com.br</a></span>
+<!-- Final CTA Section -->
+<section class="py-32 bg-surface-container-lowest text-center relative overflow-hidden">
+<div class="absolute inset-0 shimmer opacity-10"></div>
+<div class="relative z-10 px-container-padding-mobile">
+<h2 class="font-headline-xl text-primary mb-6">Com fome? A gente resolve.</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">Abrimos até às 02:04 — para quando a fome aparece de verdade.</p>
+<a class="bg-secondary-container hover:bg-secondary-container/90 text-on-secondary-container px-12 py-6 rounded-lg font-label-md text-xl flex items-center gap-4 transition-all hover:scale-105 active:scale-95 shadow-2xl mx-auto w-fit" href="https://wa.me/5571991651145">
+<span class="material-symbols-outlined text-3xl">chat</span>
+                Pedir pelo WhatsApp
+            </a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 py-16 px-container-padding-mobile">
+<div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6">
+<div class="font-display-lg text-headline-lg text-primary">Amigos do Hambúrguer</div>
+<div class="text-on-surface-variant font-body-md text-center flex flex-col gap-2">
+<p>© 2026 Amigos do Hambúrguer. Todos os direitos reservados.</p>
+<a class="hover:text-primary transition-colors" href="https://dulunduztec.com.br" target="_blank" rel="noopener">Site por dulunduztec.com.br</a>
+</div>
+</div>
 </footer>
-
-</body>
-</html>
+<script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-2xl', 'bg-surface/95');
+            } else {
+                nav.classList.remove('shadow-2xl', 'bg-surface/95');
+            }
+        });
+    </script>
+</body></html>
